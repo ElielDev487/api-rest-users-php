@@ -10,8 +10,7 @@ class UserController {
     }
 
     public function getAll() {
-        $stmt = $this->user->getAll();
-        $users = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        $users = $this->user->getAll();
 
         http_response_code(200);
         echo json_encode([
@@ -22,9 +21,8 @@ class UserController {
 
     public function getOne($id) {
         $this->user->id = $id;
-        $stmt = $this->user->getOne();
-        $user = $stmt->fetch(PDO::FETCH_ASSOC);
-
+        $user = $this->user->getOne();
+        
         if($user) {
             http_response_code(200);
             echo json_encode([
@@ -54,6 +52,15 @@ class UserController {
 
         $this->user->nom = $data["nom"];
         $this->user->email = $data["email"];
+        $user = $this->user->getByEmail();
+        if($user){
+            http_response_code(409);
+            echo json_encode([
+                "status" => "error",
+                "message" => "Un utilisateur avec ce mail existe déjà"
+            ]);
+            return;
+        }
 
         if($this->user->create()) {
             http_response_code(201);

@@ -16,14 +16,24 @@ class User {
         $query = "SELECT * FROM " . $this->table;
         $stmt = $this->conn->prepare($query);
         $stmt->execute();
-        return $stmt;
+        $users = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        return $users;
     }
 
     public function getOne() {
         $query = "SELECT * FROM " . $this->table . " WHERE id = ? LIMIT 1";
         $stmt = $this->conn->prepare($query);
         $stmt->execute([$this->id]);
-        return $stmt;
+        $user = $stmt->fetch(PDO::FETCH_ASSOC);
+        return $user;
+    }
+
+    public function getByEmail() {
+        $query = 'SELECT * FROM '. $this->table .' WHERE email = ? LIMIT 1';
+        $stmt = $this->conn->prepare($query);
+        $stmt->execute([$this->email]);
+        $user = $stmt->fetch(PDO::FETCH_ASSOC);
+        return $user;
     }
 
     public function create() {
