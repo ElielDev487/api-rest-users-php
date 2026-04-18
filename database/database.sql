@@ -1,4 +1,4 @@
-CREATE DATABASE api_test;
+CREATE DATABASE IF NOT EXISTS api_test;
 
 USE api_test;
 
